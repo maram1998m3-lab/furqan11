@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بطاقات اختبار قياس الفترة المسائية</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--m:#6b1a2a;--m2:#8c2236;--m3:#4a0e1a;--ml:#f7eaed;--ma:#b03050;--text:#1a1a1a;--muted:#7a6060;--bg:#f9f4f5;--w:#fff;--bd:#ddd0d2;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;direction:rtl;}
+
+.header{background:linear-gradient(135deg,#4a0e1a 0%,#6b1a2a 55%,#8c2236 100%);color:#fff;padding:26px 24px 20px;text-align:center;position:relative;overflow:hidden;}
+.ho{font-size:12px;opacity:.8;margin-bottom:4px;font-weight:300;position:relative;}
+.ht{font-family:'Amiri',serif;font-size:25px;font-weight:700;margin-bottom:4px;text-shadow:0 1px 4px rgba(0,0,0,.25);position:relative;}
+.hs{font-size:11px;opacity:.75;position:relative;}
+.hb{display:inline-block;margin-top:9px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:3px 13px;font-size:12px;position:relative;}
+
+.tabs{display:flex;background:var(--w);border-bottom:2px solid var(--bd);padding:0 12px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(107,26,42,.07);align-items:center;}
+.tbtn{padding:12px 18px;border:none;background:none;font-family:'Tajawal',sans-serif;font-size:15px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap;}
+.tbtn:hover{color:var(--m2);}
+.tbtn.active{color:var(--m);border-bottom-color:var(--m);font-weight:700;}
+.tsp{flex:1;}
+.etop{margin-left:8px;background:rgba(107,26,42,.08);border:1px solid rgba(107,26,42,.2);color:var(--m);border-radius:9px;padding:7px 14px;font-family:'Tajawal',sans-serif;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px;transition:background .15s;white-space:nowrap;}
+.etop:hover{background:rgba(107,26,42,.15);}
+
+.content{padding:18px 14px;max-width:980px;margin:0 auto;}
+.tp{display:none;}.tp.active{display:block;}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;}
+.bi{font-size:13px;color:var(--muted);}
+.btn{font-family:'Tajawal',sans-serif;font-size:13px;font-weight:600;padding:7px 16px;border-radius:9px;border:none;cursor:pointer;transition:all .15s;}
+.bpr{background:var(--m);color:#fff;}.bpr:hover{background:var(--m2);}
+.bcl{background:var(--ml);color:var(--m);border:1px solid #e0bbbf;}.bcl:hover{background:#f0d5d9;}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:13px;}
+
+.card{
+  border-radius:13px;
+  border:1.5px solid #c9a0a8;
+  box-shadow:0 2px 14px rgba(107,26,42,.08);
+  transition:transform .15s,box-shadow .15s;
+  background:linear-gradient(150deg,#4a0e1a 0%,#6b1a2a 60%,#8c2236 100%);
+}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(107,26,42,.16);}
+
+.cnb{
+  width:100%;background:transparent;color:#fff;
+  border:none;cursor:pointer;padding:15px 18px;
+  display:flex;align-items:center;justify-content:space-between;
+  font-family:'Tajawal',sans-serif;
+}
+.ncirc{
+  font-family:'Amiri',serif;font-size:22px;font-weight:700;
+  background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.28);
+  border-radius:50%;width:40px;height:40px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:transform .2s;
+}
+.cnb:hover .ncirc{transform:scale(1.08);}
+.arr{font-size:15px;opacity:.75;transition:transform .3s;display:inline-block;}
+.cnb.rev .arr{transform:rotate(180deg);}
+
+.spanel{
+  display:grid;
+  grid-template-rows:0fr;
+  transition:grid-template-rows .3s cubic-bezier(.4,0,.2,1);
+}
+.spanel.open{grid-template-rows:1fr;}
+.sinner{
+  overflow:hidden;
+  background:#f7eaed;
+}
+.srow{display:flex;align-items:center;justify-content:space-between;padding:9px 15px;border-bottom:1px dashed #e0b8c0;}
+.srow:last-child{border-bottom:none;}
+.sname{font-family:'Amiri',serif;font-size:16px;font-weight:700;color:#6b1a2a;flex:1;}
+.snote{font-size:11px;color:#b03050;font-style:italic;margin-right:4px;}
+.srange{font-size:13px;font-weight:700;color:#6b1a2a;background:#fff;border:1.5px solid #d4a0aa;border-radius:8px;padding:3px 10px;direction:ltr;white-space:nowrap;}
+
+.moverlay{display:none;position:fixed;inset:0;background:rgba(74,14,26,.55);z-index:999;align-items:flex-start;justify-content:center;overflow-y:auto;padding:20px 0;}
+.moverlay.open{display:flex;}
+.modal{background:#fff;border-radius:18px;padding:24px;width:min(96vw,580px);margin:auto;box-shadow:0 20px 60px rgba(74,14,26,.3);animation:mIn .22s ease;}
+@keyframes mIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.mhdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.mtit{font-family:'Amiri',serif;font-size:20px;font-weight:700;color:var(--m);}
+.mclose{background:var(--ml);border:none;color:var(--m);font-size:17px;width:32px;height:32px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.mclose:hover{background:#f0d0d5;}
+.elbl{font-size:13px;font-weight:600;color:var(--m);margin-bottom:5px;display:block;}
+.einp{width:100%;border:1.5px solid #e0b0ba;border-radius:9px;padding:8px 12px;font-family:'Tajawal',sans-serif;font-size:14px;color:var(--text);background:#fdf9fa;transition:border-color .2s;}
+.einp:focus{outline:none;border-color:var(--m);background:#fff;}
+.ctabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.ctab{padding:5px 13px;border-radius:20px;border:1.5px solid var(--bd);background:#fff;font-family:'Tajawal',sans-serif;font-size:13px;cursor:pointer;color:var(--muted);transition:all .15s;}
+.ctab:hover{border-color:var(--m);color:var(--m);}
+.ctab.active{background:var(--m);color:#fff;border-color:var(--m);font-weight:700;}
+.eblock{background:var(--ml);border-radius:12px;padding:14px;margin-bottom:10px;border:1px solid #e8c8ce;}
+.erow{display:flex;gap:7px;margin-bottom:7px;align-items:center;}
+.erow .einp{flex:2;}
+.erow .einp.rng{flex:1;direction:ltr;text-align:center;}
+.erow .einp.nt{flex:1.3;font-size:12px;}
+.delr{background:#fce8eb;border:none;color:var(--m);border-radius:8px;width:28px;height:28px;cursor:pointer;font-size:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.delr:hover{background:#f9d0d5;}
+.addbtn{width:100%;padding:6px;background:none;border:1.5px dashed #c08090;border-radius:8px;font-family:'Tajawal',sans-serif;font-size:12px;color:var(--ma);cursor:pointer;margin-top:2px;}
+.addbtn:hover{background:#fdf0f2;}
+.mftr{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;border-top:1px solid var(--bd);padding-top:14px;}
+.bsv{background:var(--m);color:#fff;border-radius:10px;padding:9px 22px;font-size:14px;cursor:pointer;border:none;font-family:'Tajawal',sans-serif;font-weight:700;}
+.bsv:hover{background:var(--m2);}
+.bcnl{background:#f0e8e9;color:var(--m);border:none;border-radius:10px;padding:9px 18px;font-size:14px;cursor:pointer;font-family:'Tajawal',sans-serif;}
+
+.footer{text-align:center;padding:18px;font-size:12px;color:var(--muted);border-top:1px solid var(--bd);margin-top:24px;font-family:'Amiri',serif;}
+
+@media print{.tabs,.topbar,.moverlay,.etop{display:none!important;}.tp{display:block!important;}.card{break-inside:avoid;box-shadow:none;}.spanel{grid-template-rows:1fr!important;}body{background:#fff;}}
+@media(max-width:560px){.grid{grid-template-columns:1fr;}.ht{font-size:19px;}.tbtn{padding:10px 10px;font-size:13px;}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="ho">المركز الوطني لتنمية القطاع غير الربحي | الجمعية الخيرية لتحفيظ القرآن بالطائف – فرقان</div>
+  <div class="ht">بطاقات اختبار قياس الفترة المسائية</div>
+  <div class="hs">إدارة التعليم النسائي · مكتب إشراف الداخل · رقم الترخيص: ٣١٥٨</div>
+  <div class="hb">الأسبوع الأول</div>
+</div>
+
+<div class="tabs">
+  <button class="tbtn active" onclick="swTab(1)">اليوم الأول</button>
+  <button class="tbtn" onclick="swTab(2)">اليوم الثاني</button>
+  <span class="tsp"></span>
+  <button class="etop" onclick="openModal()">✏️ تعديل البطاقات</button>
+</div>
+
+<div class="content">
+  <div class="tp active" id="p1">
+    <div class="topbar">
+      <span class="bi" id="inf1"></span>
+      <div style="display:flex;gap:8px;">
+        <button class="btn bcl" onclick="hideAll(1)">إخفاء الكل</button>
+        <button class="btn bpr" onclick="window.print()">🖨 طباعة</button>
+      </div>
+    </div>
+    <div class="grid" id="g1"></div>
+  </div>
+  <div class="tp" id="p2">
+    <div class="topbar">
+      <span class="bi" id="inf2"></span>
+      <div style="display:flex;gap:8px;">
+        <button class="btn bcl" onclick="hideAll(2)">إخفاء الكل</button>
+        <button class="btn bpr" onclick="window.print()">🖨 طباعة</button>
+      </div>
+    </div>
+    <div class="grid" id="g2"></div>
+  </div>
+</div>
+
+<div class="moverlay" id="em">
+  <div class="modal">
+    <div class="mhdr">
+      <div class="mtit">✏️ تعديل البطاقات</div>
+    </div>
+    <div style="margin-bottom:12px;">
+      <label class="elbl">اختر البطاقة</label>
+      <div class="ctabs" id="stabs">
+        <button class="ctab active" onclick="swES(1,this)">اليوم الأول</button>
+        <button class="ctab" onclick="swES(2,this)">اليوم الثاني</button>
+      </div>
+    </div>
+    <div style="margin-bottom:12px;">
+      <label class="elbl">اختر الرقم</label>
+      <div class="ctabs" id="itabs"></div>
+    </div>
+    <div id="earea"></div>
+    <div class="mftr">
+      <button class="bcnl" onclick="closeModal()">إلغاء</button>
+      <button class="bsv" onclick="saveEdit()">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<div class="footer">رؤيتنا إتقان القرآن الكريم وتعظيم أثره</div>
+
+<script>
+function ar(n){return String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);}
+
+/* ── مفاتيح التخزين المحلي ── */
+const LS_RV = 'bataqat_rv';
+const LS_DATA = 'bataqat_data';
+
+const DEFAULT_DATA = {
+1:[
+  {n:'١',s:[{a:'سورة البقرة',r:'١٠٢-١٠٣'},{a:'سورة يونس',r:'٢٣-٢٦'},{a:'سورة الممتحنة',r:'١-٣'}]},
+  {n:'٢',s:[{a:'سورة البقرة',r:'٤٩-٥٤'},{a:'سورة الأنبياء',r:'١٠٤-١١٢'},{a:'سورة فاطر',r:'١٦-٢٢'}]},
+  {n:'٣',s:[{a:'سورة التوبة',r:'٦٠-٦٣'},{a:'سورة المؤمنون',r:'١٠١-١١١'},{a:'سورة لقمان',r:'٣١-٣٤'}]},
+  {n:'٤',s:[{a:'سورة الأنفال',r:'٣١-٣٥'},{a:'سورة النحل',r:'١٠٢-١٠٧'},{a:'سورة غافر',r:'٤٧-٥١'}]},
+  {n:'٥',s:[{a:'سورة الأنعام',r:'١١٩-١٢٢'},{a:'سورة يوسف',r:'٥٠-٥٥'},{a:'سورة الحديد',r:'٦-٩'}]},
+  {n:'٦',s:[{a:'سورة النساء',r:'٨٧-٩٠'},{a:'سورة هود',r:'٤٠-٤٤'},{a:'سورة الجن',r:'١٤-٢٢'}]},
+  {n:'٧',s:[{a:'سورة المائدة',r:'٥١-٥٤'},{a:'سورة الكهف',r:'٦٦-٧٦'},{a:'سورة التحريم',r:'٨-١٠'}]},
+  {n:'٨',s:[{a:'سورة النساء',r:'٤٠-٤٤'},{a:'سورة الحج',r:'٧٢-٧٦'},{a:'سورة الأحزاب',r:'٥٠-٥١'}]},
+  {n:'٩',s:[{a:'سورة البقرة',r:'١٨٧-١٨٨'},{a:'سورة مريم',r:'٧٧-٩٠'},{a:'سورة الفتح',r:'١٠-١٣'}]},
+  {n:'١٠',s:[{a:'سورة آل عمران',r:'١٥٢-١٥٣'},{a:'سورة النور',r:'٣٢-٣٤'},{a:'سورة التغابن',r:'١٤-١٨'}]},
+  {n:'١١',s:[{a:'سورة آل عمران',r:'١٧٧-١٨٠'},{a:'سورة التوبة',r:'١٠١-١٠٦'},{a:'سورة الروم',r:'٩-١٥'}]},
+  {n:'١٢',s:[{a:'سورة البقرة',r:'٢٠٣-٢٠٧'},{a:'سورة طه',r:'١١٣-١٢٢'},{a:'سورة الأحزاب',r:'١٨-٢٠'}]},
+  {n:'١٣',s:[{a:'سورة آل عمران',r:'٧٥-٧٨'},{a:'سورة القصص',r:'٢٩-٣٢'},{a:'سورة سبأ',r:'١٠-١٤'}]},
+  {n:'١٤',s:[{a:'سورة النساء',r:'١٥٣-١٥٦'},{a:'سورة الحجر',r:'٢٣-٣٤'},{a:'سورة الصافات',r:'٦٧-٨٢'}]},
+  {n:'١٥',s:[{a:'سورة التوبة',r:'٢٠-٢٤'},{a:'سورة الرعد',r:'١٦-١٨'},{a:'سورة المجادلة',r:'٧-٨'}]},
+  {n:'١٦',s:[{a:'سورة الأعراف',r:'١٩٥-٢٠١'},{a:'سورة إبراهيم',r:'١-٥'},{a:'سورة المعارج',r:'٣١-٤٤'}]},
+  {n:'١٧',s:[{a:'سورة الأعراف',r:'١٢٧-١٣١'},{a:'سورة يونس',r:'٥٩-٦٤'},{a:'سورة العلق',r:'١-١٩'}]},
+  {n:'١٨',s:[{a:'سورة المائدة',r:'١-٣',o:'إلى (ٺ ٺ ٿ)'},{a:'سورة الحج',r:'٥١-٥٥'},{a:'سورة ص',r:'٢٦-٢٩'}]},
+  {n:'١٩',s:[{a:'سورة البقرة',r:'١٦٥-١٦٩'},{a:'سورة الكهف',r:'١٧-١٩'},{a:'سورة الأحقاف',r:'٢٩-٣٣'}]},
+  {n:'٢٠',s:[{a:'سورة البقرة',r:'١٤١-١٥٧',o:'عشر سطور ٢٨٢'},{a:'سورة الشعراء',r:'٩-١٢'},{a:'سورة الحديد',r:'٩-١٢'}]},
+],
+2:[
+  {n:'١',s:[{a:'سورة التوبة',r:'٤٠-٤٢'},{a:'سورة النور',r:'٥٦-٥٩'},{a:'سورة الأحزاب',r:'٣٦-٣٨'}]},
+  {n:'٢',s:[{a:'سورة الأنعام',r:'٦٠-٦٥'},{a:'سورة يوسف',r:'٢٣-٢٨'},{a:'سورة الصافات',r:'١١-٢٤'}]},
+  {n:'٣',s:[{a:'سورة البقرة',r:'٢٦-٢٩'},{a:'سورة التوبة',r:'١٠٧-١١٠'},{a:'سورة المدثر',r:'٣١-٤٠'}]},
+  {n:'٤',s:[{a:'سورة البقرة',r:'١٤١-١٤٤'},{a:'سورة النمل',r:'١٢-١٧'},{a:'سورة القلم',r:'٤٣-٥٢'}]},
+  {n:'٥',s:[{a:'سورة الأنعام',r:'١٤٣-١٤٥'},{a:'سورة العنكبوت',r:'١٠-١٤'},{a:'سورة الفتح',r:'٢٧-٢٩'}]},
+  {n:'٦',s:[{a:'سورة آل عمران',r:'٤٢-٤٧'},{a:'سورة الفرقان',r:'٤-١٠'},{a:'سورة غافر',r:'٤٥-٥٠'}]},
+  {n:'٧',s:[{a:'سورة النساء',r:'٥٨-٦١'},{a:'سورة يونس',r:'٧١-٧٥'},{a:'سورة فاطر',r:'١-٦'}]},
+  {n:'٨',s:[{a:'سورة النساء',r:'١١٦-١٢١'},{a:'سورة الكهف',r:'٦-١٤'},{a:'سورة الزمر',r:'٩-١٥'}]},
+  {n:'٩',s:[{a:'سورة الأنفال',r:'١٥-١٩'},{a:'سورة يوسف',r:'٦٥-٦٨'},{a:'سورة الجاثية',r:'١-٩'}]},
+  {n:'١٠',s:[{a:'سورة النساء',r:'١٣٥-١٣٨'},{a:'سورة الحجر',r:'٥١-٦٥'},{a:'سورة الدخان',r:'١-١٤'}]},
+  {n:'١١',s:[{a:'سورة آل عمران',r:'١٤٥-١٤٩'},{a:'سورة النور',r:'٤٤-٥٠'},{a:'سورة الأحزاب',r:'٦-٨'}]},
+  {n:'١٢',s:[{a:'سورة البقرة',r:'٦-١٣'},{a:'سورة التوبة',r:'٩٣-٩٦'},{a:'سورة يس',r:'٤٧-٥٥'}]},
+  {n:'١٣',s:[{a:'سورة المائدة',r:'١٠٦-١٠٨'},{a:'سورة الشعراء',r:'١-١٤'},{a:'سورة النبأ',r:'٣١-٤٠'}]},
+  {n:'١٤',s:[{a:'سورة النساء',r:'٣٣-٣٥'},{a:'سورة الفرقان',r:'٤٨-٥٥'},{a:'سورة الجمعة',r:'١-٧'}]},
+  {n:'١٥',s:[{a:'سورة آل عمران',r:'١١٧-١٢٠'},{a:'سورة القصص',r:'١٦-٢١'},{a:'سورة النجم',r:'٤٥-٦٢'}]},
+  {n:'١٦',s:[{a:'سورة البقرة',r:'٢٢٨-٢٣٠'},{a:'سورة النمل',r:'٤٠-٤٤'},{a:'سورة الزخرف',r:'٤٨-٥٦'}]},
+  {n:'١٧',s:[{a:'سورة البقرة',r:'٢٥٨-٢٥٩'},{a:'سورة هود',r:'٦-١٠'},{a:'سورة سبأ',r:'٤٧-٥٤'}]},
+  {n:'١٨',s:[{a:'سورة المائدة',r:'٧٧-٨١'},{a:'سورة النحل',r:'١٥-٢٣'},{a:'سورة غافر',r:'٢٦-٢٩'}]},
+  {n:'١٩',s:[{a:'سورة الأعراف',r:'٣٨-٤١'},{a:'سورة الرعد',r:'١-٤'},{a:'سورة الشورى',r:'٣٢-٤٠'}]},
+  {n:'٢٠',s:[{a:'سورة الأعراف',r:'١-٩'},{a:'سورة الإسراء',r:'٢٩-٣٦'},{a:'سورة القمر',r:'٤١-٥٥'}]},
+]};
+
+/* ── تحميل/حفظ البيانات عبر localStorage ── */
+function loadData(){
+  try{
+    const saved = localStorage.getItem(LS_DATA);
+    if(saved) return JSON.parse(saved);
+  }catch(e){}
+  return JSON.parse(JSON.stringify(DEFAULT_DATA));
+}
+
+function saveData(){
+  try{ localStorage.setItem(LS_DATA, JSON.stringify(D)); }catch(e){}
+}
+
+/* ── تحميل/حفظ حالة البطاقات المفتوحة ── */
+function loadRV(){
+  try{
+    const saved = localStorage.getItem(LS_RV);
+    if(saved){
+      const parsed = JSON.parse(saved);
+      RV[1] = new Set(parsed[1] || []);
+      RV[2] = new Set(parsed[2] || []);
+    }
+  }catch(e){}
+}
+
+function saveRV(){
+  try{
+    localStorage.setItem(LS_RV, JSON.stringify({
+      1: [...RV[1]],
+      2: [...RV[2]]
+    }));
+  }catch(e){}
+}
+
+let D = loadData();
+const RV = {1: new Set(), 2: new Set()};
+loadRV();
+
+function mkCard(item,sn,idx){
+  const rows=item.s.map(x=>`<div class="srow"><span class="sname">${x.a}${x.o?` <span class="snote">(${x.o})</span>`:''}</span><span class="srange">${x.r}</span></div>`).join('');
+  const op=RV[sn].has(idx);
+  return `<div class="card" id="c${sn}_${idx}">
+    <button class="cnb${op?' rev':''}" onclick="tog(${sn},${idx})">
+      <div class="ncirc">${item.n}</div>
+      <span class="arr">▼</span>
+    </button>
+    <div class="spanel${op?' open':''}" id="sp${sn}_${idx}"><div class="sinner" id="si${sn}_${idx}"${op?' style="border-top:2px solid #d4a0aa;"':''}>${rows}</div></div>
+  </div>`;
+}
+
+function render(sn){
+  document.getElementById('g'+sn).innerHTML=D[sn].map((it,i)=>mkCard(it,sn,i)).join('');
+  updInfo(sn);
+}
+
+function updInfo(sn){
+  const t=D[sn].length,s=RV[sn].size;
+  document.getElementById('inf'+sn).textContent=`${ar(t)} رقماً · ظاهر: ${ar(s)} · مخفي: ${ar(t-s)}`;
+}
+
+function tog(sn,idx){
+  const wasOpen=RV[sn].has(idx);
+  wasOpen?RV[sn].delete(idx):RV[sn].add(idx);
+  const btn=document.querySelector(`#c${sn}_${idx} .cnb`);
+  const pan=document.getElementById(`sp${sn}_${idx}`);
+  const inn=document.getElementById(`si${sn}_${idx}`);
+  if(!btn||!pan) return;
+  if(wasOpen){
+    btn.classList.remove('rev');
+    pan.classList.remove('open');
+    inn.style.borderTop='none';
+  } else {
+    btn.classList.add('rev');
+    pan.classList.add('open');
+    setTimeout(()=>{inn.style.borderTop='2px solid #d4a0aa';},10);
+  }
+  updInfo(sn);
+  saveRV(); /* حفظ فوري عند كل نقرة */
+}
+
+function hideAll(sn){
+  RV[sn].clear();
+  document.querySelectorAll(`#g${sn} .cnb`).forEach(b=>b.classList.remove('rev'));
+  document.querySelectorAll(`#g${sn} .spanel`).forEach(p=>p.classList.remove('open'));
+  document.querySelectorAll(`#g${sn} .sinner`).forEach(i=>i.style.borderTop='none');
+  updInfo(sn);
+  saveRV();
+}
+
+function swTab(n){
+  document.querySelectorAll('.tbtn').forEach((b,i)=>b.classList.toggle('active',i===n-1));
+  document.querySelectorAll('.tp').forEach((p,i)=>p.classList.toggle('active',i===n-1));
+}
+
+/* ── تعديل البطاقات ── */
+let eS=1,eI=0;
+
+function openModal(){
+  eS=1;eI=0;
+  document.querySelectorAll('#stabs .ctab').forEach((b,i)=>b.classList.toggle('active',i===0));
+  buildITabs();renderEnt();
+  document.getElementById('em').classList.add('open');
+}
+function closeModal(){document.getElementById('em').classList.remove('open');}
+
+function swES(n,el){
+  eS=n;eI=0;
+  document.querySelectorAll('#stabs .ctab').forEach((b,i)=>b.classList.toggle('active',i===n-1));
+  buildITabs();renderEnt();
+}
+
+function buildITabs(){
+  document.getElementById('itabs').innerHTML=D[eS].map((it,i)=>`<button class="ctab${i===eI?' active':''}" onclick="selI(${i},this)">${it.n}</button>`).join('');
+}
+
+function selI(i,el){
+  eI=i;
+  document.querySelectorAll('#itabs .ctab').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderEnt();
+}
+
+function renderEnt(){
+  const it=D[eS][eI];
+  document.getElementById('earea').innerHTML=`<div class="eblock">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+      <span class="elbl" style="margin:0;">الرقم: ${it.n}</span>
+      <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:12px;color:var(--muted);">تغيير:</span><input class="einp" id="enval" type="text" value="${it.n}" style="width:65px;padding:5px 10px;"></div>
+    </div>
+    <label class="elbl">السور والآيات</label>
+    <div id="erows">${it.s.map(x=>`<div class="erow"><input class="einp" type="text" placeholder="اسم السورة" value="${x.a}"><input class="einp rng" type="text" placeholder="الآيات" value="${x.r}"><input class="einp nt" type="text" placeholder="ملاحظة" value="${x.o||''}"><button class="delr" onclick="this.closest('.erow').remove()">✕</button></div>`).join('')}</div>
+    <button class="addbtn" onclick="addRow()">+ إضافة سورة</button>
+  </div>`;
+}
+
+function addRow(){
+  const d=document.createElement('div');d.className='erow';
+  d.innerHTML=`<input class="einp" type="text" placeholder="اسم السورة"><input class="einp rng" type="text" placeholder="الآيات"><input class="einp nt" type="text" placeholder="ملاحظة"><button class="delr" onclick="this.closest('.erow').remove()">✕</button>`;
+  document.getElementById('erows').appendChild(d);
+}
+
+function saveEdit(){
+  const num=document.getElementById('enval').value.trim();
+  const surahs=[];
+  document.querySelectorAll('#erows .erow').forEach(row=>{
+    const inp=row.querySelectorAll('input');
+    const a=inp[0].value.trim(),r=inp[1].value.trim(),o=inp[2].value.trim();
+    if(a) surahs.push({a,r,...(o?{o}:{})});
+  });
+  if(!num||!surahs.length) return;
+  D[eS][eI]={n:num,s:surahs};
+  saveData(); /* حفظ التعديلات */
+  closeModal();render(eS);
+}
+
+render(1);render(2);
+</script>
+</body>
+</html>
